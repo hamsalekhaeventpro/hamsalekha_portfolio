@@ -692,7 +692,7 @@ function AboutClosingSection() {
         </Reveal>
 
         <Reveal delay={0.15}>
-          <Button href={aboutCTA.ctaHref} variant="primary" size="lg" className="mt-2 sm:mt-4">
+          <Button href={aboutCTA.ctaHref} variant="primary" size="lg" className="mt-2 sm:mt-4" external>
             {aboutCTA.ctaLabel}
           </Button>
         </Reveal>

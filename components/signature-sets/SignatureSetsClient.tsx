@@ -1,14 +1,20 @@
 "use client";
 
+import { useState } from "react";
 import { signatureSets, customSetCTA } from "@/lib/content";
 import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
 import { Section } from "@/components/layout/Section";
 import Image from "next/image";
 import { EditorialPlaceholder } from "@/components/ui/EditorialPlaceholder";
+import { ProductEnquiryModal } from "@/components/ui/ProductEnquiryModal";
 
 // ── 1. THE GLASS HOUSE (PRIMARY VISUAL EXPERIENCE) ─────────────────
-function GlassHouseSection() {
+function GlassHouseSection({
+  onEnquire,
+}: {
+  onEnquire: (name: string, category: string) => void;
+}) {
   const set = signatureSets[0];
 
   return (
@@ -122,9 +128,12 @@ function GlassHouseSection() {
               </Reveal>
 
               <Reveal delay={0.7}>
-                <Button href={set.ctaHref} variant="primary" size="lg" className="mt-4 self-start">
+                <button
+                  onClick={() => onEnquire(set.title, "Signature Sets")}
+                  className="group inline-flex items-center justify-center gap-2 font-sans font-semibold rounded-[2px] min-h-[44px] bg-gold text-navy-deep hover:bg-gold-light transition-colors duration-300 px-9 py-4 text-base mt-4 self-start focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold-dark"
+                >
                   {set.ctaLabel}
-                </Button>
+                </button>
               </Reveal>
             </div>
           </div>
@@ -135,7 +144,11 @@ function GlassHouseSection() {
 }
 
 // ── 2. MOONGATE (CIRCULAR ARCHITECTURAL TREATMENT) ─────────────────
-function MoonGateSection() {
+function MoonGateSection({
+  onEnquire,
+}: {
+  onEnquire: (name: string, category: string) => void;
+}) {
   const set = signatureSets[1];
 
   return (
@@ -193,9 +206,12 @@ function MoonGateSection() {
             )}
 
             <Reveal delay={0.7}>
-              <Button href={set.ctaHref} variant="outline" size="md" className="mt-6 border-gold/40 text-cream hover:bg-gold/10 hover:border-gold/70">
+              <button
+                onClick={() => onEnquire(set.title, "Signature Sets")}
+                className="group inline-flex items-center justify-center gap-2 font-sans font-semibold rounded-[2px] min-h-[44px] border border-gold/40 text-cream bg-transparent hover:bg-gold/10 hover:border-gold/70 transition-colors duration-300 px-7 py-3.5 text-sm mt-6 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold-dark"
+              >
                 {set.ctaLabel}
-              </Button>
+              </button>
             </Reveal>
           </div>
 
@@ -254,7 +270,7 @@ function CustomSetsSection() {
           <p className="font-sans text-lg text-text-slate leading-relaxed">
             {customSetCTA.body}
           </p>
-          <Button href={customSetCTA.ctaHref} variant="outline" size="md" className="mt-4">
+          <Button href={customSetCTA.ctaHref} variant="outline" size="md" className="mt-4" external>
             {customSetCTA.ctaLabel}
           </Button>
         </Reveal>
@@ -264,6 +280,15 @@ function CustomSetsSection() {
 }
 
 export function SignatureSetsClient() {
+  const [modal, setModal] = useState<{ name: string; category: string } | null>(null);
+
+  function openModal(name: string, category: string) {
+    setModal({ name, category });
+  }
+  function closeModal() {
+    setModal(null);
+  }
+
   return (
     <>
       {/* HERO */}
@@ -300,15 +325,23 @@ export function SignatureSetsClient() {
       </Section>
 
       {/* 1. GLASS HOUSE */}
-      <GlassHouseSection />
+      <GlassHouseSection onEnquire={openModal} />
       
       <div className="w-full h-px bg-gold/15" />
       
       {/* 2. MOONGATE */}
-      <MoonGateSection />
+      <MoonGateSection onEnquire={openModal} />
 
       {/* 3. CUSTOM SETS */}
       <CustomSetsSection />
+
+      {/* Enquiry Modal */}
+      <ProductEnquiryModal
+        productName={modal?.name ?? ""}
+        productCategory={modal?.category ?? ""}
+        isOpen={modal !== null}
+        onClose={closeModal}
+      />
     </>
   );
 }

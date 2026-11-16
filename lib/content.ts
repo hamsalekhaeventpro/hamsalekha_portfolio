@@ -1,4 +1,13 @@
 import { asset } from "@/lib/assets";
+import {
+  WHATSAPP_NUMBER,
+  CALL_PHONE_DISPLAY,
+  CONTACT_MESSAGE,
+  WHATSAPP_CONTACT_URL,
+  WHATSAPP_EVENT_PLANNING_URL,
+  WHATSAPP_CUSTOM_BRIEF_URL,
+  getWhatsAppProductUrl,
+} from "@/lib/whatsapp";
 import type {
   NavItem,
   ServiceCard,
@@ -24,10 +33,9 @@ export const microcopy = {
   catalogueLabel: "Browse the Catalogue →",
   catalogueUrl: "https://hamsalekha-event-production.web.app/",
   whatsappTooltip: "Chat with our team",
-  whatsappNumber: "919972544316",
-  whatsappNumberDisplay: "+91 99725 44316",
-  whatsappMessage:
-    "Hi Hamsalekha, I'd like to plan an event. Date: … Venue: … Guests: …",
+  whatsappNumber: WHATSAPP_NUMBER,
+  whatsappNumberDisplay: CALL_PHONE_DISPLAY,
+  whatsappMessage: CONTACT_MESSAGE,
   stickyBarLinks: ["Call", "WhatsApp", "Enquire"] as const,
   anniversaryBadge: "Hamsalekha · 20 Years · Since 2006",
   notFoundHeadline: "This stage isn't built yet.",
@@ -39,7 +47,7 @@ export const microcopy = {
   email: "hamsalekhaeventproductionpriva@gmail.com",
   instagram: "@hamsalekha.event.production",
   instagramUrl: "https://www.instagram.com/hamsalekha.event.production",
-  address: "Kothanur, Bengaluru",
+  address: "Kannur Yerappanahalli Main Road, Bengaluru",
   addressNote: "Full address — to be provided",
   hours: "Warehouse visits by appointment",
 } as const;
@@ -72,7 +80,6 @@ export const footerColumns: FooterColumn[] = [
       { label: "About", href: "/about" },
       { label: "How We Work", href: "/how-we-work" },
       { label: "The Vault", href: "/the-vault" },
-      { label: "Careers", href: "/contact#careers" },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Service", href: "/terms" },
     ],
@@ -111,7 +118,7 @@ export const homeHero = {
   line2: "We set the stage for it.",
   subline: "Lighting, power, structures, premium furniture and props for weddings, corporate events and celebrations — built, run and struck by one Bengaluru team for twenty years.",
   cta: "PLAN YOUR EVENT",
-  ctaHref: "/contact",
+  ctaHref: WHATSAPP_EVENT_PLANNING_URL,
   catalogueLabel: "BROWSE THE CATALOGUE",
   catalogueHref: "https://hamsalekha-event-production.web.app/",
   image: asset("/images/hero.jpg"),
@@ -140,9 +147,9 @@ export const homeClosingCTA = {
   subline: "Share your date, venue and guest count. Our team will come back with a plan and an itemised proposal.",
   proof: "SPACES · EXPERIENCES · TOGETHER",
   cta: "PLAN YOUR EVENT",
-  ctaHref: "/contact",
+  ctaHref: WHATSAPP_EVENT_PLANNING_URL,
   secondaryLabel: "WHATSAPP +91 99725 44316",
-  secondaryHref: "https://wa.me/919972544316",
+  secondaryHref: WHATSAPP_CONTACT_URL,
 };
 
 export const whoWeWorkWith = [
@@ -281,9 +288,9 @@ export const eventsWeProduceTags = [
 export const whereWeWork = {
   eyebrow: "COVERAGE",
   headline: "Where We Work",
-  body: "Based in Kothanur, Bengaluru, and delivering events across the city and beyond.",
-  ctaLabel: "Plan Your Event",
-  ctaHref: "/contact",
+  body: "Based in Kannur Yerappanahalli Main Road, Bengaluru, and delivering events across the city and beyond.",
+  ctaLabel: "Explore Services",
+  ctaHref: "https://hamsalekha-event-production.web.app/",
 };
 
 export const servicesPageList = [
@@ -301,7 +308,7 @@ export const servicesPageList = [
       "Lighting for convention centres, festivals, roads and outdoor events",
     ],
     ctaLabel: "Plan your lighting →",
-    ctaHref: "/contact?service=Lighting",
+    ctaHref: getWhatsAppProductUrl("Lighting", "SINCE 2006"),
     image: asset("/images/services/lighting.png"),
     imageAlt:
       "Professional event lighting with festoon canopy and chandeliers at an Indian wedding reception staged by Hamsalekha",
@@ -320,7 +327,7 @@ export const servicesPageList = [
       "On-site technicians from setup to strike",
     ],
     ctaLabel: "Plan your power →",
-    ctaHref: "/contact?service=Gensets",
+    ctaHref: getWhatsAppProductUrl("Gensets & Power", "SINCE 2007"),
     image: asset("/images/services/power.jpg"),
     imageAlt:
       "Industrial silent generator set providing power for a large-scale event by Hamsalekha Event Production",
@@ -339,7 +346,7 @@ export const servicesPageList = [
       "LED wall and backdrop framing; rigging for lighting, sound and decor",
     ],
     ctaLabel: "Plan your structures →",
-    ctaHref: "/contact?service=Truss",
+    ctaHref: getWhatsAppProductUrl("Truss & Structures", "SINCE 2010"),
     image: asset("/images/services/truss.jpg"),
     imageAlt:
       "Aluminium truss grid structure being rigged for a large event venue by Hamsalekha crew",
@@ -377,7 +384,7 @@ export const servicesPageList = [
       "Signature sets, including The Glass House and MoonGate",
     ],
     ctaLabel: "Plan your decor →",
-    ctaHref: "/contact?service=Decor",
+    ctaHref: getWhatsAppProductUrl("Decor & Props", "TWENTY YEARS OF DETAIL"),
     image: asset("/images/services/decor.jpg"),
     imageAlt:
       "Ornate mandap with traditional brass deepas and floral decorations at a South Indian wedding staged by Hamsalekha",
@@ -396,7 +403,7 @@ export const servicesPageList = [
       "On-site crew throughout the event",
     ],
     ctaLabel: "Plan your full production →",
-    ctaHref: "/contact?service=Full%20Production",
+    ctaHref: getWhatsAppProductUrl("Full Event Production", "END TO END"),
     image: asset("/images/services/production.png"),
     imageAlt:
       "Hamsalekha production crew setting up a large corporate event venue with stage lighting and LED screens",
@@ -426,7 +433,7 @@ export const signatureSets: SignatureSet[] = [
       "Installation, power and on-site support by the Hamsalekha crew",
     ],
     ctaLabel: "Enquire About The Glass House",
-    ctaHref: "/contact?service=Glass%20House",
+    ctaHref: getWhatsAppProductUrl("The Glass House", "Signature Sets"),
     image: asset("/images/signature-sets/glass-house.jpg"),
     imageAlt:
       "The Glass House — South India's first glass theme set by Hamsalekha, glowing at night on an outdoor lawn",
@@ -441,7 +448,7 @@ export const signatureSets: SignatureSet[] = [
       "Pairs with our lighting for a glowing night-time halo",
     ],
     ctaLabel: "Enquire About MoonGate",
-    ctaHref: "/contact?service=MoonGate",
+    ctaHref: getWhatsAppProductUrl("MoonGate", "Signature Sets"),
     image: asset("/images/signature-sets/moongate.jpg"),
     imageAlt:
       "MoonGate circular arch with gold LED halo and floral decorations at a luxury wedding reception by Hamsalekha",
@@ -452,7 +459,7 @@ export const customSetCTA = {
   headline: "Want a set built around your story?",
   body: "Our team designs custom structures for weddings and brands, bringing together our truss, lighting, furniture and props into one set.",
   ctaLabel: "Start a Custom Brief",
-  ctaHref: "/contact?brief=custom",
+  ctaHref: WHATSAPP_CUSTOM_BRIEF_URL,
 };
 
 // ─── The Vault ────────────────────────────────────────────────
@@ -479,10 +486,10 @@ export const inventory: InventoryRow[] = [
 export const warehouseSection = {
   eyebrow: "THE WAREHOUSE",
   headline: "Everything under one roof.",
-  body: "Lighting, power, structures, furniture and props are stored, prepared and dispatched from our warehouse in Kothanur, Bengaluru. When stock sits in one place, planning is faster and nothing is left to chance.",
+  body: "Lighting, power, structures, furniture and props are stored, prepared and dispatched from our warehouse in Kannur Yerappanahalli Main Road, Bengaluru. When stock sits in one place, planning is faster and nothing is left to chance.",
   image: asset("/images/vault/warehouse.jpg"),
   imageAlt:
-    "Hamsalekha Event Production warehouse interior in Kothanur, Bengaluru, showing rows of event chairs and sofa inventory",
+    "Hamsalekha Event Production warehouse interior in Kannur Yerappanahalli Main Road, Bengaluru, showing rows of event chairs and sofa inventory",
 };
 
 export const crewSection = {
@@ -514,7 +521,7 @@ export const vaultPillars = [
   {
     eyebrow: "INVENTORY",
     title: "One warehouse",
-    body: "10,000+ chairs, 1,100+ sofa units, lighting and props — all dispatched from Kothanur.",
+    body: "10,000+ chairs, 1,100+ sofa units, lighting and props — all dispatched from Kannur Yerappanahalli Main Road.",
   },
   {
     eyebrow: "CREW",
@@ -527,7 +534,7 @@ export const vaultCTA = {
   headline: "See the scale for yourself.",
   body: "Planners, decorators and corporate teams are welcome to visit the warehouse by appointment.",
   ctaLabel: "Book a Warehouse Visit",
-  ctaHref: "/contact?type=warehouse-visit",
+  ctaHref: getWhatsAppProductUrl("Warehouse Visit", "The Vault"),
 };
 
 // ─── How We Work ──────────────────────────────────────────────
@@ -569,7 +576,7 @@ export const processSteps: ProcessStep[] = [
 export const howWeWorkCTA = {
   headline: "Ready for step one?",
   ctaLabel: "Start Your Brief",
-  ctaHref: "/contact",
+  ctaHref: WHATSAPP_CUSTOM_BRIEF_URL,
 };
 
 // ─── About ────────────────────────────────────────────────────
@@ -699,7 +706,7 @@ export const aboutCTA = {
   // TODO(owner): founder quote on About is written in third person
   quote: "Twenty years of trust. Twenty years of growth. Twenty years of building experiences. Hamsalekha — 2006 to 2026. The journey continues.",
   ctaLabel: "Talk to Our Team",
-  ctaHref: "/contact",
+  ctaHref: WHATSAPP_CONTACT_URL,
 };
 
 // ─── Portfolio ────────────────────────────────────────────────
@@ -846,7 +853,7 @@ export const galleryImages: GalleryImage[] = [
 export const portfolioCTA = {
   headline: "Your event could be next.",
   ctaLabel: "Plan Your Event",
-  ctaHref: "/contact",
+  ctaHref: WHATSAPP_EVENT_PLANNING_URL,
   instagramLabel: "Follow @hamsalekha.event.production",
   instagramHref: microcopy.instagramUrl,
 };
@@ -1057,7 +1064,7 @@ export const seoMap: Record<string, PageMeta> = {
   vault: {
     title: "The Vault | Hamsalekha Event Production",
     description:
-      "Behind the build: our Kothanur warehouse, 10,000+ chairs, 1,100+ sofa units, in-house technical crew, and fleet logistics supporting events across Bengaluru.",
+      "Behind the build: our Kannur Yerappanahalli Main Road warehouse, 10,000+ chairs, 1,100+ sofa units, in-house technical crew, and fleet logistics supporting events across Bengaluru.",
     ogImage: "/images/og/home.jpg",
   },
   howWeWork: {

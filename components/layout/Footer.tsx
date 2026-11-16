@@ -135,10 +135,6 @@ export function Footer() {
             >
               Terms of Service
             </Link>
-            <span className="text-cream/30 text-xs hidden sm:inline" aria-hidden="true">·</span>
-            <span className="font-sans text-xs text-cream/65 py-2 inline-flex items-center">
-              Designed by Mejorars
-            </span>
           </div>
         </div>
       </div>

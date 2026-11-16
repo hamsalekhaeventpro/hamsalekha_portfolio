@@ -437,7 +437,7 @@ function PortfolioCTASection() {
         </Reveal>
         <Reveal delay={0.3}>
           <div className="flex flex-wrap justify-center gap-4 mt-4">
-            <Button href={portfolioCTA.ctaHref} variant="primary" size="lg">
+            <Button href={portfolioCTA.ctaHref} variant="primary" size="lg" external>
               {portfolioCTA.ctaLabel}
             </Button>
             <Button href={portfolioCTA.instagramHref} variant="outline" size="lg" external>

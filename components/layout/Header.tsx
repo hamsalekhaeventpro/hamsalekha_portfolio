@@ -6,6 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { navItems, microcopy } from "@/lib/content";
+import { WHATSAPP_EVENT_PLANNING_URL } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 import { asset } from "@/lib/assets";
 
@@ -139,13 +140,15 @@ export function Header() {
           {/* CTA + Mobile toggle */}
           <div className="flex items-center gap-3">
             {/* Gold CTA — Plan Your Event */}
-            <Link
-              href="/contact"
+            <a
+              href={WHATSAPP_EVENT_PLANNING_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="hidden md:inline-flex items-center gap-2 bg-gold text-navy-deep font-sans text-[0.75rem] font-semibold tracking-wide px-5 py-2.5 rounded-[2px] transition-colors duration-300 hover:bg-gold-light min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-dark"
               id="header-cta"
             >
               {microcopy.primaryCta}
-            </Link>
+            </a>
 
             {/* Mobile toggle — 44px minimum touch target */}
             <button
@@ -217,13 +220,15 @@ export function Header() {
               </nav>
               <div className="mt-auto flex flex-col gap-3">
                 <div aria-hidden="true" className="w-full h-px bg-gold/12 mb-2" />
-                <Link
-                  href="/contact"
+                <a
+                  href={WHATSAPP_EVENT_PLANNING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={() => setMobileOpen(false)}
                   className="flex items-center justify-center bg-gold text-navy-deep font-sans text-sm font-semibold tracking-wide px-6 py-3 rounded-[2px] transition-colors duration-300 hover:bg-gold-light min-h-[44px]"
                 >
                   {microcopy.primaryCta}
-                </Link>
+                </a>
                 <a
                   href={`https://wa.me/${microcopy.whatsappNumber}?text=${encodeURIComponent(microcopy.whatsappMessage)}`}
                   target="_blank"

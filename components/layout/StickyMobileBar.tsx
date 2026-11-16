@@ -1,9 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Phone, MessageCircle, PenLine } from "lucide-react";
-import Link from "next/link";
+import { Phone, MessageCircle } from "lucide-react";
 import { microcopy } from "@/lib/content";
+
+function InstagramIcon({ size = 18, className = "" }: { size?: number; className?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+      <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
 
 export function StickyMobileBar() {
   const [isHidden, setIsHidden] = useState(false);
@@ -63,15 +72,18 @@ export function StickyMobileBar() {
           WhatsApp
         </span>
       </a>
-      <Link
-        href="/contact"
+
+      <a
+        href="https://www.instagram.com/hamsalekha.event.production/"
+        target="_blank"
+        rel="noopener noreferrer"
         className="flex-1 h-14 min-h-[56px] flex flex-col items-center justify-center gap-1 text-cream/80 hover:text-gold-light hover:bg-white/5 transition-colors"
       >
-        <PenLine size={18} />
+        <InstagramIcon size={18} />
         <span className="font-sans text-[9px] font-semibold tracking-wide uppercase">
-          Enquire
+          INSTAGRAM
         </span>
-      </Link>
+      </a>
     </div>
   );
 }

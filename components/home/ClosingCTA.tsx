@@ -78,78 +78,30 @@ export function ClosingCTA() {
           {homeClosingCTA.subline}
         </motion.p>
 
-        {/* Short Form: Date, Venue, Phone */}
+        {/* Action Buttons: Plan Your Event (WhatsApp) & WhatsApp */}
         <motion.div
           variants={ctasV}
           initial="hidden"
           animate={animate}
-          className="w-full max-w-xl mx-auto mb-8"
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10 w-full max-w-md mx-auto"
         >
-          <form
-            action="/contact"
-            method="GET"
-            className="flex flex-col gap-4 bg-navy-mid/60 border border-gold/20 p-5 sm:p-7 rounded-sm backdrop-blur-sm"
+          <a
+            href={homeClosingCTA.ctaHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            id="closing-cta"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gold text-navy-deep font-sans text-xs font-bold tracking-[0.15em] uppercase px-8 py-4 rounded-[2px] transition-colors duration-300 hover:bg-gold-light min-h-[48px]"
           >
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              <div className="flex flex-col text-left">
-                <label htmlFor="cta-date" className="font-sans text-[10px] tracking-wider uppercase text-gold-light font-semibold mb-1.5">
-                  Event Date
-                </label>
-                <input
-                  type="date"
-                  id="cta-date"
-                  name="date"
-                  required
-                  style={{ colorScheme: "dark" }}
-                  className="w-full bg-navy-deep/80 border border-gold/20 rounded-none px-3 py-2 text-xs text-cream font-sans focus:outline-none focus:border-gold min-h-[44px]"
-                />
-              </div>
-              <div className="flex flex-col text-left">
-                <label htmlFor="cta-venue" className="font-sans text-[10px] tracking-wider uppercase text-gold-light font-semibold mb-1.5">
-                  Venue / City
-                </label>
-                <input
-                  type="text"
-                  id="cta-venue"
-                  name="venue"
-                  placeholder="e.g. Palace Grounds"
-                  required
-                  className="w-full bg-navy-deep/80 border border-gold/20 rounded-none px-3 py-2 text-xs text-cream font-sans placeholder:text-cream/30 focus:outline-none focus:border-gold min-h-[44px]"
-                />
-              </div>
-              <div className="flex flex-col text-left">
-                <label htmlFor="cta-phone" className="font-sans text-[10px] tracking-wider uppercase text-gold-light font-semibold mb-1.5">
-                  Phone Number
-                </label>
-                <input
-                  type="tel"
-                  id="cta-phone"
-                  name="phone"
-                  placeholder="+91"
-                  required
-                  className="w-full bg-navy-deep/80 border border-gold/20 rounded-none px-3 py-2 text-xs text-cream font-sans placeholder:text-cream/30 focus:outline-none focus:border-gold min-h-[44px]"
-                />
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-              <button
-                type="submit"
-                id="closing-cta"
-                className="w-full sm:w-auto flex-1 bg-gold text-navy-deep font-sans text-xs font-bold tracking-[0.15em] uppercase px-7 py-3 rounded-[2px] transition-colors duration-300 hover:bg-gold-light min-h-[44px] cursor-pointer"
-              >
-                {homeClosingCTA.cta}
-              </button>
-              <a
-                href={homeClosingCTA.secondaryHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-gold/40 text-cream px-6 py-3 rounded-[2px] font-sans text-xs font-semibold tracking-wider hover:bg-gold/10 hover:border-gold/70 transition-colors min-h-[44px]"
-              >
-                {homeClosingCTA.secondaryLabel}
-              </a>
-            </div>
-          </form>
+            {homeClosingCTA.cta}
+          </a>
+          <a
+            href={homeClosingCTA.secondaryHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-gold/40 text-cream px-7 py-4 rounded-[2px] font-sans text-xs font-semibold tracking-wider hover:bg-gold/10 hover:border-gold/70 transition-colors min-h-[48px]"
+          >
+            {homeClosingCTA.secondaryLabel}
+          </a>
         </motion.div>
 
         {/* Proof line */}

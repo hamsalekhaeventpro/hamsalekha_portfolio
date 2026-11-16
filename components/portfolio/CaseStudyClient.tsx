@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/Button";
 import { Reveal } from "@/components/motion/Reveal";
 import { ease } from "@/lib/motion";
 import { microcopy } from "@/lib/content";
+import { WHATSAPP_EVENT_PLANNING_URL } from "@/lib/whatsapp";
 
 const EXPO = ease.expo;
 
@@ -296,7 +297,7 @@ export function CaseStudyClient({ project, nextProject }: CaseStudyClientProps) 
               <Button href={whatsappHref} variant="primary" size="lg" external>
                 Enquire on WhatsApp
               </Button>
-              <Button href="/contact" variant="outline" size="lg">
+              <Button href={WHATSAPP_EVENT_PLANNING_URL} variant="outline" size="lg" external>
                 Plan Your Event
               </Button>
             </div>

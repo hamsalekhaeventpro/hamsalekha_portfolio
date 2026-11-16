@@ -13,9 +13,9 @@ export default function TermsPage() {
       <Section tone="stage" className="pt-32 pb-20 md:pt-40 md:pb-24 border-b border-gold/15">
         <div className="container-site max-w-4xl mx-auto">
           {/* Draft Notice */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full border border-gold/30 bg-gold/5 text-gold-light text-xs font-mono uppercase tracking-widest">
-            <span className="w-1.5 h-1.5 rounded-full bg-gold" />
-            Draft — Review before publishing
+          <div className="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full border border-gold/30 bg-gold/5 text-gold-light text-[10px] sm:text-xs font-mono uppercase tracking-wider sm:tracking-widest max-w-full">
+            <span className="w-1.5 h-1.5 rounded-full bg-gold shrink-0" />
+            <span>Draft — Review before publishing</span>
           </div>
 
           <div className="flex items-center gap-4 mb-4">
@@ -85,8 +85,8 @@ export default function TermsPage() {
               3. Catalogue & External Links
             </h2>
             <div className="w-10 h-0.5 bg-gold-dark/40 mb-4" />
-            <p className="text-text-slate leading-relaxed">
-              Our website provides links to our dedicated furniture and lighting catalogue (<span className="text-navy-deep font-medium">https://hamsalekha-event-production.web.app/</span>) and social channels. While we maintain real-time inventory updates, listed availability, piece counts, and fabric finishes remain indicative until verified against ongoing event schedules at our Kothanur warehouse.
+            <p className="text-text-slate leading-relaxed break-words">
+              Our website provides links to our dedicated furniture and lighting catalogue (<span className="text-navy-deep font-medium break-all">https://hamsalekha-event-production.web.app/</span>) and social channels. While we maintain real-time inventory updates, listed availability, piece counts, and fabric finishes remain indicative until verified against ongoing event schedules at our Kannur Yerappanahalli Main Road warehouse.
             </p>
           </section>
 
@@ -118,11 +118,11 @@ export default function TermsPage() {
               6. Contact & Office Information
             </h2>
             <div className="w-10 h-0.5 bg-gold-dark/40 mb-4" />
-            <div className="p-6 bg-navy-deep/5 border-l-2 border-gold-dark rounded-r space-y-2">
-              <p className="text-sm font-semibold text-navy-deep">Hamsalekha Event Production Pvt. Ltd.</p>
-              <p className="text-sm text-text-slate">Email: <a href={`mailto:${microcopy.email}`} className="text-gold-dark hover:underline font-medium">{microcopy.email}</a></p>
-              <p className="text-sm text-text-slate">Phone / WhatsApp: <a href={`tel:${microcopy.phoneRaw}`} className="text-gold-dark hover:underline font-medium">{microcopy.phone}</a></p>
-              <p className="text-sm text-text-slate">Warehouse & Office: {microcopy.address} (visits by appointment)</p>
+            <div className="p-4 sm:p-6 bg-navy-deep/5 border-l-2 border-gold-dark rounded-r space-y-2 min-w-0 max-w-full break-words">
+              <p className="text-sm font-semibold text-navy-deep break-words">Hamsalekha Event Production Pvt. Ltd.</p>
+              <p className="text-sm text-text-slate break-all">Email: <a href={`mailto:${microcopy.email}`} className="text-gold-dark hover:underline font-medium break-all">{microcopy.email}</a></p>
+              <p className="text-sm text-text-slate break-words">Phone / WhatsApp: <a href={`tel:${microcopy.phoneRaw}`} className="text-gold-dark hover:underline font-medium">{microcopy.phone}</a></p>
+              <p className="text-sm text-text-slate break-words">Warehouse & Office: {microcopy.address} (visits by appointment)</p>
             </div>
           </section>
 

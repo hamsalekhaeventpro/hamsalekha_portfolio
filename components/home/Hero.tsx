@@ -464,6 +464,8 @@ export function Hero() {
           <div className="flex flex-wrap items-center gap-8 pt-4">
             <a
               href={homeHero.ctaHref}
+              target="_blank"
+              rel="noopener noreferrer"
               className="group relative flex items-center justify-center gap-3 bg-gold text-navy-deep px-9 py-4 rounded-[2px] font-sans text-xs font-bold tracking-[0.15em] uppercase transition-colors duration-300 hover:bg-gold-light min-h-[44px] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-dark"
             >
               {homeHero.cta}
