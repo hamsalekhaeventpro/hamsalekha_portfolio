@@ -4,10 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "node scripts/dev.js",
-    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint",
+    "build": "tsc --noEmit && npm run lint && next build",
     "build:webpack": "next build --webpack",
     "start": "next start",
-    "lint": "eslint",
     "update-images": "node scripts/update-asset-manifest.js"
   },
   "dependencies": {
