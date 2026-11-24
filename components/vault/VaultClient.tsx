@@ -2,7 +2,7 @@
 
 import { Section } from "@/components/layout/Section";
 import { Reveal } from "@/components/motion/Reveal";
-import { Button } from "@/components/ui/Button";
+import { ProductEnquiryModal } from "@/components/ui/ProductEnquiryModal";
 import Image from "next/image";
 import { EditorialPlaceholder } from "@/components/ui/EditorialPlaceholder";
 import { 
@@ -14,7 +14,7 @@ import {
   vaultCTA 
 } from "@/lib/content";
 import { useInView, useReducedMotion, animate } from "framer-motion";
-import { useRef, useEffect } from "react";
+import { useRef, useEffect, useState } from "react";
 
 // ── 1. HERO ────────────────────────────────────────────────────────
 function VaultHeroSection() {
@@ -105,7 +105,7 @@ function AnimatedCounter({ value, text }: { value: string; text: string }) {
   );
 }
 
-function InventorySection() {
+function InventorySection({ onEnquire }: { onEnquire: (name: string, category: string) => void }) {
   return (
     <Section tone="base" className="py-24 lg:py-32">
       <div className="container-site flex flex-col gap-20">
@@ -133,13 +133,21 @@ function InventorySection() {
           <div className="flex flex-col border-t border-navy-deep/10">
             {inventory.map((item, i) => (
               <Reveal key={item.category} delay={0.08 * i}>
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 py-6 border-b border-navy-deep/10">
-                  <h3 className="font-display text-2xl font-bold text-navy-deep w-full md:w-1/3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 py-6 border-b border-navy-deep/10">
+                  <h3 className="font-display text-2xl font-bold text-navy-deep w-full sm:w-1/3">
                     {item.category}
                   </h3>
-                  <p className="font-sans text-base lg:text-lg text-text-slate w-full md:w-2/3 md:text-right font-medium">
-                    {item.capacity}
-                  </p>
+                  <div className="flex flex-col sm:flex-row sm:items-center gap-3 w-full sm:w-2/3 sm:justify-end">
+                    <p className="font-sans text-base lg:text-lg text-text-slate font-medium sm:text-right flex-1">
+                      {item.capacity}
+                    </p>
+                    <button
+                      onClick={() => onEnquire(item.category, "The Vault")}
+                      className="inline-flex items-center justify-center gap-2 font-sans font-semibold rounded-[2px] min-h-[44px] border border-gold-border text-gold-text bg-transparent hover:bg-gold/8 hover:border-gold transition-colors duration-300 px-5 py-2.5 text-sm whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold-dark"
+                    >
+                      Enquire
+                    </button>
+                  </div>
                 </div>
               </Reveal>
             ))}
@@ -163,7 +171,7 @@ function WarehouseSection() {
               <div className="relative w-full h-full shadow-2xl flex items-center justify-center">
                 <Image
                   src={warehouseSection.image}
-                  alt={warehouseSection.imageAlt || "Kothanur Inventory & Maintenance Facility"}
+                  alt={warehouseSection.imageAlt || "Kannur Yerappanahalli Main Road Inventory & Maintenance Facility"}
                   fill
                   sizes="100vw"
                   className="object-contain"
@@ -174,7 +182,7 @@ function WarehouseSection() {
                 aspectRatio="aspect-[16/10] md:aspect-[16/9]"
                 tone="dark"
                 contextLabel="WAREHOUSE"
-                caption="Kothanur Inventory & Maintenance Facility"
+                caption="Kannur Yerappanahalli Main Road Inventory & Maintenance Facility"
                 subline="Central facility for 10,000+ chairs, 1,100+ sofa units, power & structures"
                 className="w-full shadow-2xl"
               />
@@ -305,7 +313,7 @@ function ProtectionSection() {
 }
 
 // ── 6. CLOSING / WAREHOUSE VISIT ─────────────────────────────────
-function VaultCTASection() {
+function VaultCTASection({ onEnquire }: { onEnquire: (name: string, category: string) => void }) {
   return (
     <Section tone="stage" className="py-24 lg:py-32 relative overflow-hidden text-center border-t border-gold/15">
       <div className="absolute inset-0 pointer-events-none" style={{ background: "var(--gradient-stage-glow)" }} />
@@ -324,9 +332,12 @@ function VaultCTASection() {
           </p>
         </Reveal>
         <Reveal delay={0.4}>
-          <Button href={vaultCTA.ctaHref} variant="primary" size="lg" className="mt-4">
+          <button
+            onClick={() => onEnquire("Warehouse Visit", "The Vault")}
+            className="inline-flex items-center justify-center gap-2 font-sans font-semibold rounded-[2px] min-h-[44px] bg-gold text-navy-deep hover:bg-gold-light transition-colors duration-300 px-9 py-4 text-base mt-4 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold-dark"
+          >
             {vaultCTA.ctaLabel}
-          </Button>
+          </button>
         </Reveal>
       </div>
     </Section>
@@ -334,14 +345,30 @@ function VaultCTASection() {
 }
 
 export function VaultClient() {
+  const [modal, setModal] = useState<{ name: string; category: string } | null>(null);
+
+  function openModal(name: string, category: string) {
+    setModal({ name, category });
+  }
+  function closeModal() {
+    setModal(null);
+  }
+
   return (
     <>
       <VaultHeroSection />
-      <InventorySection />
+      <InventorySection onEnquire={openModal} />
       <WarehouseSection />
       <CrewSection />
       <ProtectionSection />
-      <VaultCTASection />
+      <VaultCTASection onEnquire={openModal} />
+
+      <ProductEnquiryModal
+        productName={modal?.name ?? ""}
+        productCategory={modal?.category ?? ""}
+        isOpen={modal !== null}
+        onClose={closeModal}
+      />
     </>
   );
 }

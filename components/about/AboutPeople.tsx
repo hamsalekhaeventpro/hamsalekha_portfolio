@@ -2,7 +2,6 @@ import { aboutPeople, aboutCTA } from "@/lib/content";
 import { Reveal } from "@/components/motion/Reveal";
 import { Section } from "@/components/layout/Section";
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
 
 export function AboutPeople() {
   return (
@@ -51,8 +50,10 @@ export function AboutPeople() {
             </p>
           </blockquote>
           
-          <Link
+          <a
             href={aboutCTA.ctaHref}
+            target="_blank"
+            rel="noopener noreferrer"
             className="group relative flex items-center justify-center gap-3 bg-cream text-navy-deep px-9 py-4 rounded-full font-sans text-xs font-bold tracking-[0.15em] uppercase transition-colors duration-400 hover:bg-gold-light"
           >
             {aboutCTA.ctaLabel}
@@ -60,7 +61,7 @@ export function AboutPeople() {
               size={16}
               className="transition-transform duration-400 ease-out group-hover:translate-x-1"
             />
-          </Link>
+          </a>
         </Reveal>
       </div>
     </Section>

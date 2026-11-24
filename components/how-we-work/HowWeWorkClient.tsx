@@ -213,7 +213,7 @@ function HowWeWorkCTASection() {
           <div className="w-16 h-[2px] bg-gold rounded-full mx-auto" />
         </Reveal>
         <Reveal delay={0.3}>
-          <Button href={howWeWorkCTA.ctaHref} variant="primary" size="lg" className="mt-4">
+          <Button href={howWeWorkCTA.ctaHref} variant="primary" size="lg" className="mt-4" external>
             {howWeWorkCTA.ctaLabel}
           </Button>
         </Reveal>

@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
 import { signatureSets, customSetCTA } from "@/lib/content";
@@ -390,14 +389,16 @@ function GlassHouseDesktop({ rm }: { rm: boolean }) {
               </li>
             ))}
           </ul>
-          <Link
+          <a
             href={GH.ctaHref}
+            target="_blank"
+            rel="noopener noreferrer"
             className="ss-rv ss-cta-link"
             style={{ "--s": "0.62" } as React.CSSProperties}
           >
             {GH.ctaLabel}
             <ArrowRight size={14} className="ss-cta-arrow" />
-          </Link>
+          </a>
         </div>
       </div>
     </section>
@@ -472,14 +473,16 @@ function MoonGateDesktop({ rm }: { rm: boolean }) {
               </li>
             ))}
           </ul>
-          <Link
+          <a
             href={MG.ctaHref}
+            target="_blank"
+            rel="noopener noreferrer"
             className="ss-rv ss-cta-link"
             style={{ "--s": "0.62" } as React.CSSProperties}
           >
             {MG.ctaLabel}
             <ArrowRight size={14} className="ss-cta-arrow" />
-          </Link>
+          </a>
         </div>
       </div>
     </section>
@@ -499,12 +502,14 @@ function CustomCTA() {
       <p className="font-sans text-sm md:text-base text-cream/70 mb-8 max-w-xl leading-relaxed">
         {customSetCTA.body}
       </p>
-      <Link
+      <a
         href={customSetCTA.ctaHref}
+        target="_blank"
+        rel="noopener noreferrer"
         className="inline-flex items-center justify-center bg-gold hover:bg-gold-light text-navy-deep font-sans text-xs sm:text-sm font-bold uppercase tracking-widest px-8 py-4 transition-colors duration-300 min-h-[44px]"
       >
         {customSetCTA.ctaLabel}
-      </Link>
+      </a>
     </div>
   );
 }

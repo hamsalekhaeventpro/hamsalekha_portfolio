@@ -33,7 +33,7 @@ const homeJsonLd = {
       sameAs: [microcopy.instagramUrl],
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Kothanur, Bengaluru",
+        addressLocality: "Kannur Yerappanahalli Main Road, Bengaluru",
         addressRegion: "Karnataka",
         addressCountry: "IN",
       },
@@ -51,7 +51,7 @@ const homeJsonLd = {
       priceRange: "₹₹₹₹",
       address: {
         "@type": "PostalAddress",
-        addressLocality: "Kothanur, Bengaluru",
+        addressLocality: "Kannur Yerappanahalli Main Road, Bengaluru",
         addressRegion: "Karnataka",
         addressCountry: "IN",
       },

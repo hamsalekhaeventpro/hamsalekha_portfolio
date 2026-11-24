@@ -353,7 +353,7 @@ Reference: ${referenceId}
                 Hamsalekha Event Production Pvt. Ltd.
               </p>
               <p style="margin: 0; font-size: 11px; color: #94A3B8;">
-                Kothanur, Bengaluru, Karnataka, India &middot; Guiding stages since 2006
+                Kannur Yerappanahalli Main Road, Bengaluru, Karnataka, India &middot; Guiding stages since 2006
               </p>
             </td>
           </tr>
