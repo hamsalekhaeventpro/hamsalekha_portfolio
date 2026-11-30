@@ -5,7 +5,6 @@ import { servicesPageList, eventsWeProduceTags, whereWeWork, microcopy } from "@
 import { Phone, Mail, MapPin } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
 import { Section } from "@/components/layout/Section";
-import { Button } from "@/components/ui/Button";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
 import { ease, duration } from "@/lib/motion";
@@ -347,14 +346,9 @@ export function ServicesClient() {
               {whereWeWork.body}
             </p>
           </Reveal>
-          <Reveal delay={0.3}>
-            <Button href={whereWeWork.ctaHref} variant="primary" size="lg" className="mt-2">
-              {whereWeWork.ctaLabel}
-            </Button>
-          </Reveal>
 
           {/* Consolidated Contact Information */}
-          <Reveal delay={0.4}>
+          <Reveal delay={0.3}>
             <div className="w-full pt-10 mt-6 border-t border-gold/15">
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-left w-full max-w-full min-w-0">
                 {/* Phone */}

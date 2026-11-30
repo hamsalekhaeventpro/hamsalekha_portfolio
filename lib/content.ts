@@ -30,8 +30,6 @@ import type {
 
 export const microcopy = {
   primaryCta: "Plan Your Event",
-  catalogueLabel: "Browse the Catalogue →",
-  catalogueUrl: "https://hamsalekha-event-production.web.app/",
   whatsappTooltip: "Chat with our team",
   whatsappNumber: WHATSAPP_NUMBER,
   whatsappNumberDisplay: CALL_PHONE_DISPLAY,
@@ -61,11 +59,6 @@ export const navItems: NavItem[] = [
   { label: "The Vault", href: "/the-vault" },
   { label: "Portfolio", href: "/portfolio" },
   { label: "Contact", href: "/contact" },
-  {
-    label: "Catalogue ↗",
-    href: microcopy.catalogueUrl,
-    external: true,
-  },
 ];
 
 // ─── Footer ───────────────────────────────────────────────────
@@ -100,11 +93,6 @@ export const footerColumns: FooterColumn[] = [
     links: [
       { label: "Signature Sets", href: "/signature-sets" },
       { label: "Portfolio", href: "/portfolio" },
-      {
-        label: "Catalogue ↗",
-        href: microcopy.catalogueUrl,
-        external: true,
-      },
       { label: "FAQ", href: "/contact#faq" },
     ],
   },
@@ -119,8 +107,6 @@ export const homeHero = {
   subline: "Lighting, power, structures, premium furniture and props for weddings, corporate events and celebrations — built, run and struck by one Bengaluru team for twenty years.",
   cta: "PLAN YOUR EVENT",
   ctaHref: WHATSAPP_EVENT_PLANNING_URL,
-  catalogueLabel: "BROWSE THE CATALOGUE",
-  catalogueHref: "https://hamsalekha-event-production.web.app/",
   image: asset("/images/hero.jpg"),
   imageAlt:
     "Grand outdoor wedding reception staged by Hamsalekha Event Production, Bengaluru, with truss lighting and premium furniture",
@@ -289,8 +275,6 @@ export const whereWeWork = {
   eyebrow: "COVERAGE",
   headline: "Where We Work",
   body: "Based in Kannur Yerappanahalli Main Road, Bengaluru, and delivering events across the city and beyond.",
-  ctaLabel: "Explore Services",
-  ctaHref: "https://hamsalekha-event-production.web.app/",
 };
 
 export const servicesPageList = [
@@ -364,8 +348,8 @@ export const servicesPageList = [
       "Dining, banquet, cocktail and conference tables",
       "Bars, counters, consoles and display furniture",
     ],
-    ctaLabel: "Browse the full catalogue ↗",
-    ctaHref: microcopy.catalogueUrl,
+    ctaLabel: "Plan your furniture →",
+    ctaHref: getWhatsAppProductUrl("Premium Furniture", "SINCE 2013"),
     image: asset("/images/services/furniture.jpg"),
     imageAlt:
       "Imported lounge seating with gold and navy velvet sofas arranged for a premium cocktail event by Hamsalekha",

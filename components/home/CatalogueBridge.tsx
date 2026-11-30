@@ -1,7 +1,4 @@
-import { microcopy } from "@/lib/content";
-import { Button } from "@/components/ui/Button";
 import { RevealOnScroll } from "@/components/ui/RevealOnScroll";
-import { ArrowRight } from "lucide-react";
 
 export function CatalogueBridge() {
   return (
@@ -36,19 +33,8 @@ export function CatalogueBridge() {
 
         <p className="font-sans text-base text-text-slate max-w-md leading-relaxed">
           Explore 10,000+ chairs, 1,100+ sofa units, and our full range of
-          premium decor in the dedicated product catalogue.
+          premium decor in the dedicated product collection.
         </p>
-
-        <Button
-          href={microcopy.catalogueUrl}
-          variant="primary"
-          size="lg"
-          external
-          className="group flex items-center gap-2"
-        >
-          Access the Catalogue{" "}
-          <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-        </Button>
       </RevealOnScroll>
     </section>
   );

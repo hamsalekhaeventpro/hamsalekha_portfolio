@@ -5,7 +5,7 @@ import { asset } from "@/lib/assets";
 import { useState, useEffect, useCallback, useRef, useSyncExternalStore } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { homeHero } from "@/lib/content";
-import { ArrowUpRight, ChevronDown, ArrowRight } from "lucide-react";
+import { ChevronDown, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const HERO_SLIDES = [
@@ -472,19 +472,6 @@ export function Hero() {
               <ArrowRight
                 size={16}
                 className="transition-transform duration-300 ease-out group-hover:translate-x-1"
-              />
-            </a>
-
-            <a
-              href={homeHero.catalogueHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-2 text-cream/75 hover:text-gold-light transition-colors duration-300 font-sans text-xs font-bold tracking-[0.15em] uppercase"
-            >
-              {homeHero.catalogueLabel}
-              <ArrowUpRight
-                size={16}
-                className="transition-transform duration-300 ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
             </a>
           </div>

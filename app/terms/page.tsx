@@ -82,11 +82,11 @@ export default function TermsPage() {
           {/* Section 3 */}
           <section className="space-y-4">
             <h2 className="font-display text-2xl md:text-3xl font-bold text-navy-deep">
-              3. Catalogue & External Links
+              3. Inventory & External Links
             </h2>
             <div className="w-10 h-0.5 bg-gold-dark/40 mb-4" />
             <p className="text-text-slate leading-relaxed break-words">
-              Our website provides links to our dedicated furniture and lighting catalogue (<span className="text-navy-deep font-medium break-all">https://hamsalekha-event-production.web.app/</span>) and social channels. While we maintain real-time inventory updates, listed availability, piece counts, and fabric finishes remain indicative until verified against ongoing event schedules at our Kannur Yerappanahalli Main Road warehouse.
+              Our website provides links to our official social channels. While we maintain real-time inventory records, listed availability, piece counts, and fabric finishes remain indicative until verified against ongoing event schedules at our Kannur Yerappanahalli Main Road warehouse.
             </p>
           </section>
 

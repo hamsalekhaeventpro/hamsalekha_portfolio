@@ -65,7 +65,6 @@ export interface GalleryImage {
   eventType: string;
   venue: string;
   year?: string;
-  catalogueHref?: string;
   enquireHref?: string;
   caseStudySlug?: string;
   span?: "normal" | "tall"; // for masonry visual variation
